@@ -4,12 +4,6 @@ include:
   - apps/backend/docker/dev/compose.yaml
 
 services:
-  backend-mailpit:
-    image: axllent/mailpit:latest
-    ports:
-      - "127.0.0.1:1025:1025"
-      - "127.0.0.1:8025:8025"
-
   backend-rustfs:
     image: rustfs/rustfs:1.0.4
     environment:
