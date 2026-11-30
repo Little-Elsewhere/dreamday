@@ -109,7 +109,7 @@ Mật khẩu và tên hiển thị được chuẩn hóa NFC (crate `unicode-nor
 - Đếm sai đăng nhập dùng `INSERT … ON CONFLICT … DO UPDATE` trên `login_throttles` để nhiều request song song không làm sai bộ đếm. Trạng thái khóa được kiểm tra trước khi verify mật khẩu.
 
 ### D8. Gửi email trực tiếp qua SMTP, không có hàng đợi
-`lettre` (async, tokio) gửi trong task `tokio::spawn` tách khỏi request; mẫu email viết bằng `askama` (template được kiểm tra lúc build), tách theo ngôn ngữ (`vi`, `en`). Ngôn ngữ lấy từ header `Accept-Language` mà frontend đặt bằng locale hiện tại của giao diện (USER-AUTH-R15).
+Trait `Mailer` có một hàm đồng bộ `send`; bản thật `SmtpMailer` dùng `SmtpTransport` (blocking) của `lettre`, cấu hình bằng `SMTP_URL` (`smtp://`/`smtps://`) và `SMTP_FROM`; bản giả `FakeMailer` ghi lại email cho test. Email được gửi trong `tokio::task::spawn_blocking` tách khỏi request, nên trait không cần hàm async (hàm async trong trait không dùng được với `dyn Mailer`). Email là văn bản thuần, mẫu viết bằng `askama` (template được kiểm tra lúc build), mỗi loại một file có nhánh `vi`/`en`; link dùng `APP_URL`. Ngôn ngữ lấy từ header `Accept-Language` mà frontend đặt bằng locale hiện tại của giao diện (USER-AUTH-R15).
 - Thay vì: queue + worker → thêm hạ tầng; khi gửi lỗi người dùng đã có nút gửi lại.
 
 ### D9. Mở link trong email không tự dùng token
@@ -138,7 +138,7 @@ Tham số `next` được chấp nhận chỉ khi bắt đầu bằng một `/` 
 Chữ cái đầu và màu nền tính ở frontend từ tên hiển thị và `user.id` (hash id → một màu trong bảng màu cố định). Backend không lưu gì thêm.
 
 ### D14. Lỗi API dạng mã, dịch ở frontend
-Backend trả lỗi dạng `{ "code": "...", "fields": { "<field>": ["<code>", …] } }`, ví dụ `password_missing_uppercase`. Frontend dịch mã sang tiếng Việt/Anh. Frontend cũng kiểm tra trước bằng zod để báo lỗi ngay khi gõ, nhưng backend luôn là nơi quyết định.
+Backend trả lỗi dạng `{ "code": "...", "fields": { "<field>": ["<code>", …] } }`, ví dụ `password_missing_uppercase`. Lỗi dữ liệu trả `422` với `code` là `validation_failed`; mã của trường: `email_invalid`, `display_name_length`, `password_length`, `password_missing_uppercase`, `password_missing_lowercase`, `password_missing_digit`, `password_missing_special` (một trường có thể có nhiều mã). Đăng ký thành công trả `202` với body rỗng, giống hệt khi email đã tồn tại (USER-AUTH-R2). Frontend dịch mã sang tiếng Việt/Anh. Frontend cũng kiểm tra trước bằng zod để báo lỗi ngay khi gõ, nhưng backend luôn là nơi quyết định.
 
 ### D15. Mã hóa thông tin cá nhân ở tầng ứng dụng
 Cột được mã hóa trong change này: `users.email_ciphertext`, `users.display_name_ciphertext`. Bảng `login_throttles` chỉ lưu `email_hmac`. Tên hiển thị không cần tra cứu hay unique nên không có cột HMAC.
