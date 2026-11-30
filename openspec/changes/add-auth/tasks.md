@@ -1,6 +1,6 @@
 # Tasks
 
-Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chưa có code); task ngay sau nó viết code cho tới khi các test đó xanh. Tên test chứa ID scenario. Mỗi task là một PR (< ~400 dòng thay đổi).
+Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chưa có code); task ngay sau nó viết code cho tới khi các test đó xanh. Vì job `Test` là required check, mỗi cặp task test đỏ + cài đặt nằm chung một PR với hai commit (test trước, cài đặt sau). Tên test chứa ID scenario. Mỗi task là một PR (< ~400 dòng thay đổi).
 
 ## 1. Khung backend mới bằng Rust (`apps/backend`)
 
@@ -19,7 +19,7 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 
 ## 3. Hạ tầng dùng chung (repo gốc)
 
-- [ ] 3.1 Thêm/sửa biến môi trường cho SMTP, bucket công khai và riêng tư, `MEDIA_PUBLIC_URL`, `APP_URL`, `DATA_ENCRYPTION_KEY`, `DATA_HMAC_KEY` vào `.env.example` của backend (`docker/dev`, `docker/prod` và file cho máy local) (README hướng dẫn sinh khóa và backup khóa prod theo D15); cập nhật `compose.yaml`, `nginx/`, các file `.env.example` liên quan, `README.md` cùng lúc; kiểm tra: `docker compose up` chạy đủ service, hai bucket tồn tại trên RustFS, file trong bucket công khai mở được qua `media.dreamday.local`
+- [ ] 3.1 Thêm/sửa biến môi trường cho bucket công khai và riêng tư, `MEDIA_PUBLIC_URL` vào `.env.example` của backend (`docker/dev`, `docker/prod` và file cho máy local); cập nhật `compose.yaml`, `nginx/`, các file `.env.example` liên quan, `README.md` cùng lúc; kiểm tra: `docker compose up` chạy đủ service, hai bucket tồn tại trên RustFS, file trong bucket công khai mở được qua `media.dreamday.local`
 
 ## 4. `user-auth` — backend
 
