@@ -78,7 +78,7 @@ git commit -m "chore: update frontend"
 
 Repeat for `apps/backend`, or update both with `git submodule update --remote`. To see the pinned commits, run `git submodule status`.
 
-Each submodule is an independent product with its own `docker/dev` and `docker/prod` setup, and deploys on its own. This root stack is only for local development across repos. It reuses the backend's dev stack directly: `compose.yaml` pulls in `apps/backend/docker/dev/compose.yaml` with `include`, so the `backend` and `backend-db` services, their Dockerfile and their env file are defined once, in the backend repo. The frontend keeps its own service definition here until it is rebuilt. The root stack adds Mailpit (inbox at <http://localhost:8025>), RustFS and Nginx.
+Each submodule is an independent product with its own `docker/dev` and `docker/prod` setup, and deploys on its own. This root stack is only for local development across repos. It reuses the backend's dev stack directly: `compose.yaml` pulls in `apps/backend/docker/dev/compose.yaml` with `include`, so the `backend`, `backend-db` and `backend-mailpit` services (Mailpit inbox at <http://localhost:8025>), their Dockerfile and their env file are defined once, in the backend repo. The frontend keeps its own service definition here until it is rebuilt. The root stack adds RustFS and Nginx.
 
 The backend container watches `src/`, `migrations/`, `Cargo.toml` and `Cargo.lock` with `watchexec` and recompiles and restarts the API on save. Migrations run when the API starts. PostgreSQL data persists in the `backend_postgres18_data` volume; `./scripts/dev.sh down` keeps this volume.
 
@@ -127,7 +127,7 @@ That ensures:
 
 Verify without changing the file with `./scripts/setup-hosts.sh check`.
 
-The local stack runs **RustFS** (`backend-rustfs` on ports `9000`/`9001`) as the S3-compatible store, served at `http://media.dreamday.local`. The backend does not use it or Mailpit yet; their buckets and env keys arrive with the features that need them.
+The local stack runs **RustFS** (`backend-rustfs` on ports `9000`/`9001`) as the S3-compatible store, served at `http://media.dreamday.local`. The backend does not use it yet; its buckets and env keys arrive with the features that need them.
 
 Nginx listens on `127.0.0.1:80`, and PostgreSQL and Mailpit ports are also bound
 to loopback. The frontend and backend ports are published as `4000:4000` and
