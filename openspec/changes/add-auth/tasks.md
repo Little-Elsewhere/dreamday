@@ -25,7 +25,7 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 
 - [x] 4.1 Migration SQL cho `users`, `sessions`, `email_tokens`, `login_throttles` (D4), kèm `build.rs` để Cargo biên dịch lại khi `migrations/` thay đổi; kiểm tra: `#[sqlx::test]` xác nhận DB chặn trùng `email_hmac` và `token_hash`
 - [x] 4.2 Test đỏ đăng ký và kiểm tra dữ liệu: USER-AUTH-S1, S3–S12, S45, S46 (gồm mã hóa email và tên hiển thị theo D15, chuẩn hóa NFC theo D6, mã lỗi theo D14, email theo ngôn ngữ)
-- [ ] 4.3 Cài đặt đăng ký: module `auth/` theo D2 (file con private, `mod.rs` re-export), struct của các bảng auth trong `auth/model.rs`, request/response trong `auth/dto.rs`; newtype `EmailAddress`, `Password`, `DisplayName` và `TryFrom<RegisterRequest> for Registration` gom lỗi theo D16 (kèm unit test trong file), trait `Mailer` (bản `lettre` và bản giả cho test), gửi email bằng `tokio::spawn` (D7, D8) với mẫu `askama` `vi`/`en`; kiểm tra: test của 4.2 xanh
+- [x] 4.3 Cài đặt đăng ký: module `auth/` theo D2 (file con private, `mod.rs` re-export), struct của các bảng auth trong `auth/model.rs`, request/response trong `auth/dto.rs`, mọi truy vấn trong `auth/db.rs` dạng hàm nhận `&mut PgConnection`, tạo user và token xác thực trong cùng một transaction, render email trước commit và chỉ gửi sau commit (D2); đăng ký lại email chưa xác thực thu hồi các token `verify_email` cũ trước khi phát token mới (USER-AUTH-R4); newtype `EmailAddress`, `Password`, `DisplayName` và `TryFrom<RegisterRequest> for Registration` gom lỗi theo D16 (kèm unit test trong file), trait `Mailer` (bản `lettre` và bản giả cho test), gửi email bằng `tokio::spawn` (D7, D8) với mẫu `askama` `vi`/`en`; kiểm tra: test của 4.2 xanh
 - [ ] 4.4 Test đỏ xác thực email và gửi lại: USER-AUTH-S13–S19 (dùng `clock` cho 15 phút và 60 giây)
 - [ ] 4.5 Cài đặt phát/dùng/thu hồi `email_tokens` và cooldown; kiểm tra: test của 4.4 xanh
 - [ ] 4.6 Test đỏ đăng nhập và khóa: USER-AUTH-S20–S27, S47, kèm test hai request sai song song vẫn đếm đủ 2 lần
@@ -36,6 +36,12 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 - [ ] 4.11 Cài đặt quên/đặt lại mật khẩu (thu hồi phiên, mở khóa, xác thực email); kiểm tra: test của 4.10 xanh
 - [ ] 4.12 Test đỏ đổi mật khẩu: USER-AUTH-S39–S40
 - [ ] 4.13 Cài đặt đổi mật khẩu (giữ phiên hiện tại, thu hồi phiên khác); kiểm tra: test của 4.12 xanh
+- [x] 4.14 Test đỏ body đăng ký không đọc được hoặc quá lớn: USER-AUTH-S48 (JSON sai cú pháp, thiếu trường, sai kiểu, thiếu hoặc sai `Content-Type`), USER-AUTH-S49
+- [x] 4.15 Cài đặt `AppJson`, `AppError::InvalidBody` và `AppError::PayloadTooLarge` (D2, D14), `AppError::Internal` giữ lỗi gốc; kiểm tra: test của 4.14 xanh
+- [x] 4.16 Tách `auth` theo D2: `service/register.rs`, `password.rs`, `token.rs`, `emails.rs`; chuyển `Locale` sang `shared/locale.rs` làm extractor; kiểm tra: mọi test xanh, `service/` không chứa SQL hay template
+- [x] 4.17 `Mailer` async (`AsyncSmtpTransport`, `async-trait`), gửi nền qua `TaskTracker`, graceful shutdown (D2, D8); kiểm tra: mọi test xanh, dừng server bằng Ctrl+C khi đang gửi email thì email vẫn tới Mailpit
+- [x] 4.18 `TraceLayer`, timeout 30 giây trả `408 request_timeout`, `SecretString` cho URL trong `Config`, `[lints]` (D2); kiểm tra: `Debug` của `Config` không in URL, clippy sạch
+- [x] 4.19 Gom test tích hợp vào `tests/api/` (D3); kiểm tra: `cargo test` chỉ còn một binary test tích hợp và mọi test xanh
 
 ## 5. `user-profile` — backend
 
@@ -65,7 +71,7 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 
 ## 8. Kiểm tra tích hợp
 
-- [ ] 8.1 Chạy toàn bộ test backend, Vitest và Playwright trên stack Compose đầy đủ; kiểm tra: tất cả xanh và mọi scenario USER-AUTH-S1–S47, USER-PROFILE-S1–S15 đều có ít nhất một test mang ID của nó (`grep` theo ID)
+- [ ] 8.1 Chạy toàn bộ test backend, Vitest và Playwright trên stack Compose đầy đủ; kiểm tra: tất cả xanh và mọi scenario USER-AUTH-S1–S49, USER-PROFILE-S1–S15 đều có ít nhất một test mang ID của nó (`grep` theo ID)
 
 ## Workflow follow-up
 
