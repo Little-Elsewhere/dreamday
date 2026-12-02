@@ -73,6 +73,16 @@ Hệ thống MUST từ chối đăng ký khi email sai định dạng, tên hi�
 - **WHEN** khách đăng ký với email `an@`
 - **THEN** hệ thống từ chối và báo lỗi ở trường email
 
+#### Scenario: USER-AUTH-S48 Body đăng ký không đọc được
+- **WHEN** request đăng ký có body không phải JSON hợp lệ, thiếu một trường, có trường sai kiểu, hoặc không gửi `Content-Type: application/json`
+- **THEN** hệ thống từ chối với lỗi `invalid_body` theo cùng dạng lỗi của API
+- **AND** không tạo tài khoản, không gửi email
+
+#### Scenario: USER-AUTH-S49 Body đăng ký quá lớn
+- **WHEN** request đăng ký có body lớn hơn 2 MB
+- **THEN** hệ thống từ chối với lỗi `payload_too_large` theo cùng dạng lỗi của API
+- **AND** không tạo tài khoản, không gửi email
+
 ### Requirement: USER-AUTH-R4 Xác thực email
 Email xác thực MUST chứa một link dùng một lần, hết hạn sau 15 phút. Mở link hợp lệ MUST đánh dấu email đã xác thực. Link đã dùng, hết hạn, hoặc đã bị thay bằng link mới hơn MUST bị từ chối với thông báo cho phép yêu cầu link mới.
 
