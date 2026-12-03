@@ -23,6 +23,8 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 
 ## 4. `user-auth` — backend
 
+Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để mọi use case từ xác thực email trở đi viết thẳng theo cấu trúc D2.
+
 - [x] 4.1 Migration SQL cho `users`, `sessions`, `email_tokens`, `login_throttles` (D4), kèm `build.rs` để Cargo biên dịch lại khi `migrations/` thay đổi; kiểm tra: `#[sqlx::test]` xác nhận DB chặn trùng `email_hmac` và `token_hash`
 - [x] 4.2 Test đỏ đăng ký và kiểm tra dữ liệu: USER-AUTH-S1, S3–S12, S45, S46 (gồm mã hóa email và tên hiển thị theo D15, chuẩn hóa NFC theo D6, mã lỗi theo D14, email theo ngôn ngữ)
 - [x] 4.3 Cài đặt đăng ký: module `auth/` theo D2 (file con private, `mod.rs` re-export), struct của các bảng auth trong `auth/model.rs`, request/response trong `auth/dto.rs`, mọi truy vấn trong `auth/db.rs` dạng hàm nhận `&mut PgConnection`, tạo user và token xác thực trong cùng một transaction, render email trước commit và chỉ gửi sau commit (D2); đăng ký lại email chưa xác thực thu hồi các token `verify_email` cũ trước khi phát token mới (USER-AUTH-R4); newtype `EmailAddress`, `Password`, `DisplayName` và `TryFrom<RegisterRequest> for Registration` gom lỗi theo D16 (kèm unit test trong file), trait `Mailer` (bản `lettre` và bản giả cho test), gửi email bằng `tokio::spawn` (D7, D8) với mẫu `askama` `vi`/`en`; kiểm tra: test của 4.2 xanh
@@ -31,7 +33,7 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 - [ ] 4.6 Test đỏ đăng nhập và khóa: USER-AUTH-S20–S27, S47, kèm test hai request sai song song vẫn đếm đủ 2 lần
 - [ ] 4.7 Cài đặt đăng nhập, hash giả cho email không tồn tại, bộ đếm `login_throttles` nguyên tử (D7); kiểm tra: test của 4.6 xanh
 - [ ] 4.8 Test đỏ phiên, đăng xuất, API cần đăng nhập: USER-AUTH-S28–S31, S42
-- [ ] 4.9 Cài đặt extractor `CurrentUser` (axum `FromRequestParts`) đọc `Authorization: Bearer`, re-export qua `auth/mod.rs` cho module khác dùng, gia hạn trượt, đăng xuất (D5, D10); kiểm tra: test của 4.8 xanh
+- [ ] 4.9 Cài đặt extractor `CurrentUser` (axum `FromRequestParts`) đọc `Authorization: Bearer`, re-export qua façade `features/auth.rs` cho module khác dùng, gia hạn trượt, đăng xuất (D5, D10); kiểm tra: test của 4.8 xanh
 - [ ] 4.10 Test đỏ quên và đặt lại mật khẩu: USER-AUTH-S32–S38
 - [ ] 4.11 Cài đặt quên/đặt lại mật khẩu (thu hồi phiên, mở khóa, xác thực email); kiểm tra: test của 4.10 xanh
 - [ ] 4.12 Test đỏ đổi mật khẩu: USER-AUTH-S39–S40
@@ -42,12 +44,23 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 - [x] 4.17 `Mailer` async (`AsyncSmtpTransport`, `async-trait`), gửi nền qua `TaskTracker`, graceful shutdown (D2, D8); kiểm tra: mọi test xanh, dừng server bằng Ctrl+C khi đang gửi email thì email vẫn tới Mailpit
 - [x] 4.18 `TraceLayer`, timeout 30 giây trả `408 request_timeout`, `SecretString` cho URL trong `Config`, `[lints]` (D2); kiểm tra: `Debug` của `Config` không in URL, clippy sạch
 - [x] 4.19 Gom test tích hợp vào `tests/api/` (D3); kiểm tra: `cargo test` chỉ còn một binary test tích hợp và mọi test xanh
+- [x] 4.20 Chuyển mọi `mod.rs` sang kiểu `x.rs` + `x/`, bật `clippy::mod_module_files` (D2); kiểm tra: không còn file `mod.rs`, clippy sạch, mọi test xanh
+- [x] 4.21 Test đỏ khởi động app: `app::middleware::apply` trả `408 request_timeout` cho handler chạy quá 30 giây (dùng `tokio::time::pause`), `app::shutdown::drain` chờ task nền đăng ký qua `TaskTracker` chạy xong (D2)
+- [x] 4.22 Tạo `app` (`router`, `middleware`, `shutdown`, `state`, `telemetry`, `constants`): `build_router` gom router → fallback → `middleware::apply` → `with_state`, `main.rs` chỉ gọi `app::run`; thêm `tokio::task::spawn` vào `disallowed-methods` của `clippy.toml` (D2, D8); kiểm tra: test của 4.21 xanh, clippy sạch
+- [x] 4.23 Tạo `config` (`constants.rs` với tên biến env và `DEFAULT_PORT`, `error.rs`) và `infra` (`db`, `clock`, `mailer` tách trait / bản thật / bản giả / lỗi; `send_in_background` nhận `&TaskTracker` và `Arc<dyn Mailer>`); `shared` chỉ còn `locale` và `crypto/` đã tách (D2, D8, D15); kiểm tra: mọi test xanh
+- [x] 4.24 Tạo `http` (`error.rs`, `validation.rs`, `extract/json.rs`, `extract/locale.rs`); `Locale` giữ ở `shared/locale.rs` (D2); kiểm tra: mọi test xanh
+- [x] 4.25 Chuyển `health` và `auth` vào `features`, façade `features/auth.rs` chỉ `pub(crate) use routes::router`, `app/router.rs` dùng `.nest("/auth", …)` (D2); kiểm tra: mọi test xanh
+- [x] 4.26 Tách nội bộ `auth` theo D2: `constants.rs`, `model/` (mỗi newtype một file), `dto/register.rs` (kèm `TryFrom`), `db/users.rs` và `db/email_tokens.rs` (kèm struct hàng), `security/`, `mail/`, `handlers/register.rs`, `service/email_token.rs` (D2, D16); kiểm tra: mọi test xanh, `auth/model` không `use` `dto`
+- [x] 4.27 Test đỏ mã lỗi theo tính năng: chuyển test khóa chuỗi mã lỗi sang `AuthFieldError` (D14); test tích hợp USER-AUTH-S3–S12 giữ nguyên body lỗi
+- [x] 4.28 Cài đặt `AuthFieldError` (`strum::IntoStaticStr`), `FieldErrors` chứa `&'static str`, `AuthError` với `From<AuthError> for AppError` dùng `match` đủ biến thể; xóa `FieldErrorCode` và các `From` của argon2/askama/`JoinError` khỏi `AppError` (D14); kiểm tra: test của 4.27 xanh
+- [x] 4.29 Thu hẹp visibility: `lib.rs` chỉ để `app`, `config`, `infra`, `shared` là `pub`; bật `unreachable_pub`; sửa mọi cảnh báo `dead_code` lộ ra (D2); kiểm tra: `cargo clippy --all-targets -- -D warnings` sạch, không có `private_interfaces`
+- [ ] 4.30 Sắp xếp `tests/api/` theo tính năng (`auth/register.rs`, `auth/schema.rs`), tách `helpers` thành `constants.rs`, `app.rs`, `request.rs` (D3); kiểm tra: một binary test tích hợp, mọi test xanh
 
 ## 5. `user-profile` — backend
 
-- [ ] 5.1 Test đỏ xem và đổi tên hiển thị: USER-PROFILE-S1, S3–S5, S15, và schema hồ sơ công khai (`PublicProfile` trong `profile/dto.rs`) chỉ có tên + avatar (phần backend của S14; S14 đầy đủ được kiểm tra lại trong `add-trips`)
-- [ ] 5.2 Cài đặt `GET/PATCH /me`, chuyển `DisplayName` sang `src/shared/` để `auth` và `profile` cùng dùng (D16); kiểm tra: test của 5.1 xanh
-- [ ] 5.3 Trait `Storage` với bản `aws-sdk-s3` (upload công khai, chuyển sang bucket riêng tư); kiểm tra: test tích hợp với RustFS upload rồi chuyển file thành công
+- [ ] 5.1 Test đỏ xem và đổi tên hiển thị: USER-PROFILE-S1, S3–S5, S15, và schema hồ sơ công khai (`PublicProfile` trong `features/profile/dto/`) chỉ có tên + avatar (phần backend của S14; S14 đầy đủ được kiểm tra lại trong `add-trips`)
+- [ ] 5.2 Cài đặt `GET/PATCH /me`, chuyển `DisplayName` sang `src/shared/` để `auth` và `profile` cùng dùng, kèm enum mã lỗi riêng trong `shared` vì `shared` không phụ thuộc `AuthFieldError` (D14, D16); kiểm tra: test của 5.1 xanh
+- [ ] 5.3 `infra/storage` (trait `Storage`, bản `aws-sdk-s3` để upload công khai và chuyển sang bucket riêng tư, bản giả, lỗi; D2); kiểm tra: test tích hợp với RustFS upload rồi chuyển file thành công
 - [ ] 5.4 Test đỏ avatar: USER-PROFILE-S6–S12 (ảnh mẫu có GPS, ảnh 1200×800, file 6 MB, PDF đổi đuôi, URL cũ không còn mở được)
 - [ ] 5.5 Cài đặt xử lý ảnh (`image` + `webp`, trong `spawn_blocking`) và upload/thay/gỡ avatar theo D12; kiểm tra: test của 5.4 xanh
 
