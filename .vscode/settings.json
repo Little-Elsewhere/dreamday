@@ -1,4 +1,7 @@
 {
+  "rust-analyzer.server.extraEnv": {
+    "PATH": "/opt/homebrew/opt/rustup/bin:${env:PATH}"
+  },
   "rust-analyzer.linkedProjects": ["apps/backend/Cargo.toml"],
   "rust-analyzer.check.command": "clippy",
   "[rust]": {
