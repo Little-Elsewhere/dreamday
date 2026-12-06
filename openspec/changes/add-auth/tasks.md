@@ -28,7 +28,7 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 - [x] 4.1 Migration SQL cho `users`, `sessions`, `email_tokens`, `login_throttles` (D4), kèm `build.rs` để Cargo biên dịch lại khi `migrations/` thay đổi; kiểm tra: `#[sqlx::test]` xác nhận DB chặn trùng `email_hmac` và `token_hash`
 - [x] 4.2 Test đỏ đăng ký và kiểm tra dữ liệu: USER-AUTH-S1, S3–S12, S45, S46 (gồm mã hóa email và tên hiển thị theo D15, chuẩn hóa NFC theo D6, mã lỗi theo D14, email theo ngôn ngữ)
 - [x] 4.3 Cài đặt đăng ký: module `auth/` theo D2 (file con private, `mod.rs` re-export), struct của các bảng auth trong `auth/model.rs`, request/response trong `auth/dto.rs`, mọi truy vấn trong `auth/db.rs` dạng hàm nhận `&mut PgConnection`, tạo user và token xác thực trong cùng một transaction, render email trước commit và chỉ gửi sau commit (D2); đăng ký lại email chưa xác thực thu hồi các token `verify_email` cũ trước khi phát token mới (USER-AUTH-R4); newtype `EmailAddress`, `Password`, `DisplayName` và `TryFrom<RegisterRequest> for Registration` gom lỗi theo D16 (kèm unit test trong file), trait `Mailer` (bản `lettre` và bản giả cho test), gửi email bằng `tokio::spawn` (D7, D8) với mẫu `askama` `vi`/`en`; kiểm tra: test của 4.2 xanh
-- [ ] 4.4 Test đỏ xác thực email và gửi lại: USER-AUTH-S13–S19 (dùng `clock` cho 15 phút và 60 giây)
+- [x] 4.4 Test đỏ xác thực email và gửi lại: USER-AUTH-S13–S19 (dùng `clock` cho 15 phút và 60 giây)
 - [ ] 4.5 Cài đặt phát/dùng/thu hồi `email_tokens` và cooldown; kiểm tra: test của 4.4 xanh
 - [ ] 4.6 Test đỏ đăng nhập và khóa: USER-AUTH-S20–S27, S47, kèm test hai request sai song song vẫn đếm đủ 2 lần
 - [ ] 4.7 Cài đặt đăng nhập, hash giả cho email không tồn tại, bộ đếm `login_throttles` nguyên tử (D7); kiểm tra: test của 4.6 xanh
