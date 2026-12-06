@@ -14,7 +14,15 @@ brew "sqlx-cli"
 cask "claude-code"
 # Web browser
 cask "google-chrome"
+# Local-first, agent-native design tool
+cask "open-design"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Open-source code editor
 cask "visual-studio-code"
+vscode "eamodio.gitlens"
+vscode "esbenp.prettier-vscode"
+vscode "mhutchie.git-graph"
+vscode "pkief.material-icon-theme"
+vscode "rust-lang.rust-analyzer"
+vscode "vscodevim.vim"
