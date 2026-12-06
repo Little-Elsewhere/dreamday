@@ -54,7 +54,7 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 - [x] 4.27 Test đỏ mã lỗi theo tính năng: chuyển test khóa chuỗi mã lỗi sang `AuthFieldError` (D14); test tích hợp USER-AUTH-S3–S12 giữ nguyên body lỗi
 - [x] 4.28 Cài đặt `AuthFieldError` (`strum::IntoStaticStr`), `FieldErrors` chứa `&'static str`, `AuthError` với `From<AuthError> for AppError` dùng `match` đủ biến thể; xóa `FieldErrorCode` và các `From` của argon2/askama/`JoinError` khỏi `AppError` (D14); kiểm tra: test của 4.27 xanh
 - [x] 4.29 Thu hẹp visibility: `lib.rs` chỉ để `app`, `config`, `infra`, `shared` là `pub`; bật `unreachable_pub`; sửa mọi cảnh báo `dead_code` lộ ra (D2); kiểm tra: `cargo clippy --all-targets -- -D warnings` sạch, không có `private_interfaces`
-- [ ] 4.30 Sắp xếp `tests/api/` theo tính năng (`auth/register.rs`, `auth/schema.rs`), tách `helpers` thành `constants.rs`, `app.rs`, `request.rs` (D3); kiểm tra: một binary test tích hợp, mọi test xanh
+- [x] 4.30 Sắp xếp `tests/api/` theo tính năng (`auth/register.rs`, `auth/schema.rs`), tách `helpers` thành `constants.rs`, `app.rs`, `request.rs` (D3); kiểm tra: một binary test tích hợp, mọi test xanh
 
 ## 5. `user-profile` — backend
 
