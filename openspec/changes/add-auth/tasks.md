@@ -32,7 +32,7 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 - [x] 4.5 Cài đặt phát/dùng/thu hồi `email_tokens` và cooldown; kiểm tra: test của 4.4 xanh
 - [x] 4.6 Test đỏ đăng nhập và khóa: USER-AUTH-S20–S27, S47, kèm test hai request sai song song vẫn đếm đủ 2 lần
 - [x] 4.7 Cài đặt đăng nhập, hash giả cho email không tồn tại, bộ đếm `login_throttles` nguyên tử (D7); kiểm tra: test của 4.6 xanh
-- [ ] 4.8 Test đỏ phiên, đăng xuất, API cần đăng nhập: USER-AUTH-S28–S31, S42
+- [x] 4.8 Test đỏ phiên, đăng xuất, API cần đăng nhập: USER-AUTH-S28–S31, S42
 - [ ] 4.9 Cài đặt extractor `CurrentUser` (axum `FromRequestParts`) đọc `Authorization: Bearer`, re-export qua façade `features/auth.rs` cho module khác dùng, gia hạn trượt, đăng xuất (D5, D10); kiểm tra: test của 4.8 xanh
 - [ ] 4.10 Test đỏ quên và đặt lại mật khẩu: USER-AUTH-S32–S38
 - [ ] 4.11 Cài đặt quên/đặt lại mật khẩu (thu hồi phiên, mở khóa, xác thực email); kiểm tra: test của 4.10 xanh
