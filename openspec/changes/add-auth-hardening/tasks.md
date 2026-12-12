@@ -4,8 +4,8 @@ Quy ước như `add-auth`: task "test đỏ" chỉ viết test (phải chạy v
 
 ## 1. Giới hạn phép băm mật khẩu (`user-auth` R17, `apps/backend`)
 
-- [ ] 1.1 Test đỏ: unit test `CpuLimiter` (chạy closure khi còn permit; trả `CpuBusy` sau `max_wait` khi hết permit; permit được trả khi closure chạy xong kể cả khi future gọi `run` đã bị hủy) và test tích hợp USER-AUTH-S50–S54, trong đó `TestApp` nhận semaphore do test tạo và test giữ hết permit để dựng trạng thái bận (D1); kiểm tra: các test chạy và FAIL
-- [ ] 1.2 Cài đặt `infra/cpu_limiter.rs`, field `cpu_limiter` trong `AppState`, `CPU_WAIT_TIMEOUT` trong `app/constants.rs`, `hash_password`/`verify_password` chạy qua limiter, `AuthError::ServerBusy` → `AppError::ServerBusy` (`503 server_busy`), trả lại lượt thử đăng nhập khi bận (D1, D2); kiểm tra: test của 1.1 xanh, mọi test cũ xanh, clippy sạch
+- [x] 1.1 Test đỏ: unit test `CpuLimiter` (chạy closure khi còn permit; trả `CpuBusy` sau `max_wait` khi hết permit; permit được trả khi closure chạy xong kể cả khi future gọi `run` đã bị hủy) và test tích hợp USER-AUTH-S50–S54, trong đó `TestApp` nhận semaphore do test tạo và test giữ hết permit để dựng trạng thái bận (D1); kiểm tra: các test chạy và FAIL
+- [x] 1.2 Cài đặt `infra/cpu_limiter.rs`, field `cpu_limiter` trong `AppState`, `CPU_WAIT_TIMEOUT` trong `app/constants.rs`, `hash_password`/`verify_password` chạy qua limiter, `AuthError::ServerBusy` → `AppError::ServerBusy` (`503 server_busy`), trả lại lượt thử đăng nhập khi bận (D1, D2); kiểm tra: test của 1.1 xanh, mọi test cũ xanh, clippy sạch
 
 ## 2. Phản hồi trước khi tra tài khoản (`user-auth` R18, `apps/backend`)
 
