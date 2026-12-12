@@ -34,8 +34,8 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 - [x] 4.7 Cài đặt đăng nhập, hash giả cho email không tồn tại, bộ đếm `login_throttles` nguyên tử (D7); kiểm tra: test của 4.6 xanh
 - [x] 4.8 Test đỏ phiên, đăng xuất, API cần đăng nhập: USER-AUTH-S28–S31, S42
 - [x] 4.9 Cài đặt extractor `CurrentUser` (axum `FromRequestParts`) đọc `Authorization: Bearer`, re-export qua façade `features/auth.rs` cho module khác dùng, gia hạn trượt, đăng xuất (D5, D10); kiểm tra: test của 4.8 xanh
-- [ ] 4.10 Test đỏ quên và đặt lại mật khẩu: USER-AUTH-S32–S38
-- [ ] 4.11 Cài đặt quên/đặt lại mật khẩu (thu hồi phiên, mở khóa, xác thực email); kiểm tra: test của 4.10 xanh
+- [x] 4.10 Test đỏ quên và đặt lại mật khẩu: USER-AUTH-S32–S38
+- [x] 4.11 Cài đặt quên/đặt lại mật khẩu (thu hồi phiên, mở khóa, xác thực email); kiểm tra: test của 4.10 xanh
 - [ ] 4.12 Test đỏ đổi mật khẩu: USER-AUTH-S39–S40
 - [ ] 4.13 Cài đặt đổi mật khẩu (giữ phiên hiện tại, thu hồi phiên khác); kiểm tra: test của 4.12 xanh
 - [x] 4.14 Test đỏ body đăng ký không đọc được hoặc quá lớn: USER-AUTH-S48 (JSON sai cú pháp, thiếu trường, sai kiểu, thiếu hoặc sai `Content-Type`), USER-AUTH-S49
