@@ -66,8 +66,8 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 
 ## 6. `user-auth` — frontend
 
-- [ ] 6.1 Test đỏ Vitest: quy tắc mật khẩu (USER-AUTH-S5–S10) và kiểm tra đích quay lại (USER-AUTH-S44)
-- [ ] 6.2 Cài đặt schema zod và hàm kiểm tra `next` (D11, D14); kiểm tra: test của 6.1 xanh
+- [x] 6.1 Test đỏ Vitest: quy tắc mật khẩu (USER-AUTH-S5–S10) và kiểm tra đích quay lại (USER-AUTH-S44)
+- [x] 6.2 Cài đặt schema zod và hàm kiểm tra `next` (D11, D14); kiểm tra: test của 6.1 xanh
 - [ ] 6.3 Test đỏ Playwright cho phiên: USER-AUTH-S2, S29, S41
 - [ ] 6.4 Cài đặt client gọi backend phía server, cookie `dd_session`, làm mới cookie và chặn trang trong `proxy.ts` (D10); kiểm tra: test của 6.3 xanh
 - [ ] 6.5 Test đỏ Playwright đăng ký → xác thực → đăng nhập: USER-AUTH-S1, S11, S13, S15, S22, S43, S45 (đọc email qua Mailpit)
