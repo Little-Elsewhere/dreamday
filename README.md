@@ -10,8 +10,6 @@ This repository coordinates the frontend and backend Git submodules and runs the
 ├── apps/
 │   ├── frontend/                 # Git submodule
 │   └── backend/                  # Git submodule
-├── env/
-│   └── frontend/.env.example
 ├── compose.yaml                 # Local integration stack
 ├── nginx/                       # Local reverse proxy configuration
 ├── scripts/
@@ -28,7 +26,7 @@ Each submodule is pinned to a commit recorded by this repository. Updating a sub
 
 - Git access to both submodule repositories.
 - Docker Engine and Docker Compose v2 (OrbStack on macOS).
-- Local env files copied from `env/frontend/.env.example` and
+- Local env files copied from `apps/frontend/docker/dev/.env.example` and
   `apps/backend/docker/dev/.env.example`.
 
 ### New macOS machine
@@ -78,7 +76,7 @@ git commit -m "chore: update frontend"
 
 Repeat for `apps/backend`, or update both with `git submodule update --remote`. To see the pinned commits, run `git submodule status`.
 
-Each submodule is an independent product with its own `docker/dev` and `docker/prod` setup, and deploys on its own. This root stack is only for local development across repos. It reuses the backend's dev stack directly: `compose.yaml` pulls in `apps/backend/docker/dev/compose.yaml` with `include`, so the `backend`, `backend-db` and `backend-mailpit` services (Mailpit inbox at <http://localhost:8025>), their Dockerfile and their env file are defined once, in the backend repo. The frontend keeps its own service definition here until it is rebuilt. The root stack adds RustFS and Nginx.
+Each submodule is an independent product with its own `docker/dev` and `docker/prod` setup, and deploys on its own. This root stack is only for local development across repos. It reuses both dev stacks directly: `compose.yaml` pulls in `apps/backend/docker/dev/compose.yaml` and `apps/frontend/docker/dev/compose.yaml` with `include`, so the `backend`, `backend-db`, `backend-mailpit` (Mailpit inbox at <http://localhost:8025>) and `frontend` services, their Dockerfiles and their env files are defined once, in their own repos. The root stack adds RustFS and Nginx.
 
 The backend container watches `src/`, `migrations/`, `Cargo.toml` and `Cargo.lock` with `watchexec` and recompiles and restarts the API on save. Migrations run when the API starts. PostgreSQL data persists in the `backend_postgres18_data` volume; `./scripts/dev.sh down` keeps this volume.
 
@@ -156,13 +154,13 @@ images from a registry, or connect to a VPS. Stop the stack with
 
 | Service | Env file | Defined in |
 | --- | --- | --- |
-| Frontend | `env/frontend/.env` | `compose.yaml` |
+| Frontend | `apps/frontend/docker/dev/.env` | `apps/frontend/docker/dev/compose.yaml` |
 | Backend, backend-db | `apps/backend/docker/dev/.env` | `apps/backend/docker/dev/compose.yaml` |
 
-The backend uses the same env file whether its dev stack runs on its own or through this root stack; see `apps/backend/docker/README.md` for its keys. `DATABASE_URL` there points at `backend-db`, the Compose service name.
+Each app uses the same env file whether its dev stack runs on its own or through this root stack; see `apps/backend/docker/README.md` and `apps/frontend/README.md` for their keys. The backend's `DATABASE_URL` points at `backend-db`, the Compose service name.
 
 ```sh
-cp env/frontend/.env.example env/frontend/.env
+cp apps/frontend/docker/dev/.env.example apps/frontend/docker/dev/.env
 cp apps/backend/docker/dev/.env.example apps/backend/docker/dev/.env
 ```
 
