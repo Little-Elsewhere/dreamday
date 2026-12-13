@@ -19,7 +19,7 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 
 ## 3. Hạ tầng dùng chung (repo gốc)
 
-- [ ] 3.1 Thêm/sửa biến môi trường cho bucket công khai và riêng tư, `MEDIA_PUBLIC_URL` vào `.env.example` của backend (`docker/dev`, `docker/prod` và file cho máy local); cập nhật `compose.yaml`, `nginx/`, các file `.env.example` liên quan, `README.md` cùng lúc; kiểm tra: `docker compose up` chạy đủ service, hai bucket tồn tại trên RustFS, file trong bucket công khai mở được qua `media.dreamday.local`
+- [x] 3.1 Thêm/sửa biến môi trường cho bucket công khai và riêng tư, `MEDIA_PUBLIC_URL` vào `.env.example` của backend (`docker/dev`, `docker/prod` và file cho máy local); cập nhật `compose.yaml`, `nginx/`, các file `.env.example` liên quan, `README.md` cùng lúc; kiểm tra: `docker compose up` chạy đủ service, hai bucket tồn tại trên RustFS, file trong bucket công khai mở được qua `media.dreamday.local`
 
 ## 4. `user-auth` — backend
 
@@ -68,14 +68,14 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 
 - [x] 6.1 Test đỏ Vitest: quy tắc mật khẩu (USER-AUTH-S5–S10) và kiểm tra đích quay lại (USER-AUTH-S44)
 - [x] 6.2 Cài đặt schema zod và hàm kiểm tra `next` (D11, D14); kiểm tra: test của 6.1 xanh
-- [ ] 6.3 Test đỏ Playwright cho phiên: USER-AUTH-S2, S29, S41
-- [ ] 6.4 Cài đặt client gọi backend phía server, cookie `dd_session`, làm mới cookie và chặn trang trong `proxy.ts` (D10); kiểm tra: test của 6.3 xanh
-- [ ] 6.5 Test đỏ Playwright đăng ký → xác thực → đăng nhập: USER-AUTH-S1, S11, S13, S15, S22, S43, S45 (đọc email qua Mailpit)
-- [ ] 6.6 Cài đặt trang đăng ký, "kiểm tra email", xác thực bằng nút bấm (D9), gửi lại, đăng nhập; kiểm tra: test của 6.5 xanh trên cả 3 viewport
-- [ ] 6.7 Test đỏ Playwright khóa đăng nhập, quên và đặt lại mật khẩu: USER-AUTH-S23, S32, S35, S38
-- [ ] 6.8 Cài đặt thông báo khóa, trang quên mật khẩu và đặt lại mật khẩu; kiểm tra: test của 6.7 xanh
-- [ ] 6.9 Test đỏ Playwright đổi mật khẩu và đăng xuất: USER-AUTH-S31, S39–S40
-- [ ] 6.10 Cài đặt trang đổi mật khẩu và nút đăng xuất; kiểm tra: test của 6.9 xanh
+- [x] 6.3 Test đỏ Playwright cho phiên: USER-AUTH-S2, S29, S41
+- [x] 6.4 Cài đặt client gọi backend phía server, cookie `dd_session`, làm mới cookie và chặn trang trong `proxy.ts` (D10); kiểm tra: test của 6.3 xanh
+- [x] 6.5 Test đỏ Playwright đăng ký → xác thực → đăng nhập: USER-AUTH-S1, S11, S13, S15, S22, S43, S45 (đọc email qua Mailpit)
+- [x] 6.6 Cài đặt trang đăng ký, "kiểm tra email", xác thực bằng nút bấm (D9), gửi lại, đăng nhập; kiểm tra: test của 6.5 xanh trên cả 3 viewport
+- [x] 6.7 Test đỏ Playwright khóa đăng nhập, quên và đặt lại mật khẩu: USER-AUTH-S23, S32, S35, S38
+- [x] 6.8 Cài đặt thông báo khóa, trang quên mật khẩu và đặt lại mật khẩu; kiểm tra: test của 6.7 xanh
+- [x] 6.9 Test đỏ Playwright đổi mật khẩu và đăng xuất: USER-AUTH-S31, S39–S40
+- [x] 6.10 Cài đặt trang đổi mật khẩu và nút đăng xuất; kiểm tra: test của 6.9 xanh
 
 ## 7. `user-profile` — frontend
 
