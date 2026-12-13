@@ -58,7 +58,7 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 
 ## 5. `user-profile` — backend
 
-- [ ] 5.1 Test đỏ xem và đổi tên hiển thị: USER-PROFILE-S1, S3–S5, S15, và schema hồ sơ công khai (`PublicProfile` trong `features/profile/dto/`) chỉ có tên + avatar (phần backend của S14; S14 đầy đủ được kiểm tra lại trong `add-trips`)
+- [ ] 5.1 Test đỏ xem và đổi tên hiển thị: USER-PROFILE-S1, S3–S5, S15, và schema hồ sơ công khai (`PublicProfile` trong `features/profile/dto/response.rs`) chỉ có tên + avatar (phần backend của S14; S14 đầy đủ được kiểm tra lại trong `add-trips`)
 - [ ] 5.2 Cài đặt `GET/PATCH /me`, chuyển `DisplayName` sang `src/shared/` để `auth` và `profile` cùng dùng, kèm enum mã lỗi riêng trong `shared` vì `shared` không phụ thuộc `AuthFieldError` (D14, D16); kiểm tra: test của 5.1 xanh
 - [ ] 5.3 `infra/storage` (trait `Storage`, bản `aws-sdk-s3` để upload công khai và chuyển sang bucket riêng tư, bản giả, lỗi; D2); kiểm tra: test tích hợp với RustFS upload rồi chuyển file thành công
 - [ ] 5.4 Test đỏ avatar: USER-PROFILE-S6–S12 (ảnh mẫu có GPS, ảnh 1200×800, file 6 MB, PDF đổi đuôi, URL cũ không còn mở được)
