@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    name: Commitlint
+    runs-on: ubuntu-latest
+    env:
+      COMMITLINT_VERSION: 21.2.4
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install commitlint
+        run: >
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/commitlint"
+          "@commitlint/cli@$COMMITLINT_VERSION" "@commitlint/config-conventional@$COMMITLINT_VERSION"
+
+      - name: Check PR commit messages
+        run: >
+          "$RUNNER_TEMP/commitlint/node_modules/.bin/commitlint" --verbose
+          --extends "$RUNNER_TEMP/commitlint/node_modules/@commitlint/config-conventional/lib/index.js"
+          --from "${{ github.event.pull_request.base.sha }}"
+          --to "${{ github.event.pull_request.head.sha }}"
+
+  auto-merge:
+    name: Auto Merge
+    needs: [commitlint]
+    if: github.event.pull_request.draft == false
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Merge rebase and delete head branch
+        run: gh pr merge "$PR_NUMBER" --repo "$REPO" --rebase --delete-branch
