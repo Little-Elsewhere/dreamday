@@ -13,9 +13,9 @@ Quy ước: task "test đỏ" chỉ viết test (phải chạy và FAIL vì chư
 
 ## 2. Khung frontend mới (`apps/frontend`)
 
-- [ ] 2.1 Gắn tag `legacy`, đẩy tag, xóa code cũ khỏi nhánh làm việc (D1); kiểm tra như 1.2
-- [ ] 2.2 Dựng khung Next.js App Router: next-intl (`vi`, `en`), font Be Vietnam Pro, shadcn/ui, layout responsive tối thiểu, Dockerfile và `compose.yaml` cho dev và prod trong `apps/frontend/docker/` để frontend build và chạy độc lập; kiểm tra: `pnpm build` thành công và `/vi`, `/en` hiển thị đúng ngôn ngữ
-- [ ] 2.3 Hạ tầng test: Vitest cho logic thuần, Playwright với 3 viewport (mobile, tablet, laptop) và helper đọc email từ API Mailpit; kiểm tra: một test mẫu của mỗi loại chạy xanh
+- [x] 2.1 Gắn tag `legacy`, đẩy tag, xóa code cũ khỏi nhánh làm việc (D1); kiểm tra như 1.2
+- [x] 2.2 Dựng khung Next.js App Router: next-intl (`vi`, `en`), font Be Vietnam Pro, shadcn/ui, layout responsive tối thiểu, Dockerfile và `compose.yaml` cho dev và prod trong `apps/frontend/docker/` để frontend build và chạy độc lập; kiểm tra: `pnpm build` thành công và `/vi`, `/en` hiển thị đúng ngôn ngữ
+- [x] 2.3 Hạ tầng test: Vitest cho logic thuần, Playwright với 3 viewport (mobile, tablet, laptop) và helper đọc email từ API Mailpit; kiểm tra: một test mẫu của mỗi loại chạy xanh
 
 ## 3. Hạ tầng dùng chung (repo gốc)
 
@@ -36,8 +36,8 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 - [x] 4.9 Cài đặt extractor `CurrentUser` (axum `FromRequestParts`) đọc `Authorization: Bearer`, re-export qua façade `features/auth.rs` cho module khác dùng, gia hạn trượt, đăng xuất (D5, D10); kiểm tra: test của 4.8 xanh
 - [x] 4.10 Test đỏ quên và đặt lại mật khẩu: USER-AUTH-S32–S38
 - [x] 4.11 Cài đặt quên/đặt lại mật khẩu (thu hồi phiên, mở khóa, xác thực email); kiểm tra: test của 4.10 xanh
-- [ ] 4.12 Test đỏ đổi mật khẩu: USER-AUTH-S39–S40
-- [ ] 4.13 Cài đặt đổi mật khẩu (giữ phiên hiện tại, thu hồi phiên khác); kiểm tra: test của 4.12 xanh
+- [x] 4.12 Test đỏ đổi mật khẩu: USER-AUTH-S39–S40
+- [x] 4.13 Cài đặt đổi mật khẩu (giữ phiên hiện tại, thu hồi phiên khác); kiểm tra: test của 4.12 xanh
 - [x] 4.14 Test đỏ body đăng ký không đọc được hoặc quá lớn: USER-AUTH-S48 (JSON sai cú pháp, thiếu trường, sai kiểu, thiếu hoặc sai `Content-Type`), USER-AUTH-S49
 - [x] 4.15 Cài đặt `AppJson`, `AppError::InvalidBody` và `AppError::PayloadTooLarge` (D2, D14), `AppError::Internal` giữ lỗi gốc; kiểm tra: test của 4.14 xanh
 - [x] 4.16 Tách `auth` theo D2: `service/register.rs`, `password.rs`, `token.rs`, `emails.rs`; chuyển `Locale` sang `shared/locale.rs` làm extractor; kiểm tra: mọi test xanh, `service/` không chứa SQL hay template

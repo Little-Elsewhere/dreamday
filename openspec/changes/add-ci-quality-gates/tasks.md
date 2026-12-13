@@ -19,9 +19,9 @@ Quy ước: mỗi task là một PR (< ~400 dòng thay đổi). "Kiểm tra" c�
 
 Frontend vẫn dùng Next.js 16 như code cũ, nên CI cũ (`commitlint`, `jscpd`, …) được giữ lại nếu còn chạy được thay vì viết lại.
 
-- [ ] 3.1 Rà soát CI cũ sau khi dựng khung mới: giữ các job còn chạy được (`commitlint` với husky bỏ đi theo D1, `jscpd`), bỏ job không còn phù hợp; kiểm tra: CI xanh trên khung mới
-- [ ] 3.2 Thêm job `secrets` (D2) và dùng chung cấu hình commitlint mặc định (D3) nếu job cũ khác; kiểm tra như 2.1 và 2.2
-- [ ] 3.3 Đặt các job thành required check của `develop` (D5); kiểm tra như 2.5
+- [x] 3.1 Rà soát CI cũ sau khi dựng khung mới: giữ các job còn chạy được (`commitlint` với husky bỏ đi theo D1, `jscpd`), bỏ job không còn phù hợp; kiểm tra: CI xanh trên khung mới
+- [x] 3.2 Thêm job `secrets` (D2) và dùng chung cấu hình commitlint mặc định (D3) nếu job cũ khác; kiểm tra như 2.1 và 2.2
+- [x] 3.3 Đặt các job thành required check của `develop` (D5); kiểm tra như 2.5
 
 ## Workflow follow-up
 
