@@ -14,8 +14,8 @@ Quy ước như `add-auth`: task "test đỏ" chỉ viết test (phải chạy v
 
 ## 3. Kiểm tra link đặt lại trước khi băm (`user-auth` R17, `apps/backend`)
 
-- [ ] 3.1 Test đỏ USER-AUTH-S58: test giữ hết permit, `POST /auth/reset-password` với token không tồn tại, đã dùng và đã hết hạn trả `400 token_invalid`/`token_expired` chứ không phải `503` (D4); kiểm tra: các test chạy và FAIL
-- [ ] 3.2 Cài đặt truy vấn tra link chỉ đọc trong `db/email_tokens.rs` và gọi nó trước `hash_password` trong `reset_password`, giữ `redeem_email_token` trong transaction (D4); kiểm tra: test của 3.1 xanh, mọi test của `reset_password.rs` xanh
+- [x] 3.1 Test đỏ USER-AUTH-S58: test giữ hết permit, `POST /auth/reset-password` với token không tồn tại, đã dùng và đã hết hạn trả `400 token_invalid`/`token_expired` chứ không phải `503` (D4); kiểm tra: các test chạy và FAIL
+- [x] 3.2 Cài đặt truy vấn tra link chỉ đọc trong `db/email_tokens.rs` và gọi nó trước `hash_password` trong `reset_password`, giữ `redeem_email_token` trong transaction (D4); kiểm tra: test của 3.1 xanh, mọi test của `reset_password.rs` xanh
 
 ## 4. Chỉ đếm lần sai mật khẩu (`user-auth` R19, `apps/backend`)
 
