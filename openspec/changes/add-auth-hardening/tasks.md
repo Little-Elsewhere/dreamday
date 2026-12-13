@@ -9,8 +9,8 @@ Quy ước như `add-auth`: task "test đỏ" chỉ viết test (phải chạy v
 
 ## 2. Phản hồi trước khi tra tài khoản (`user-auth` R18, `apps/backend`)
 
-- [ ] 2.1 Test đỏ USER-AUTH-S55–S57: pool ít connection bị test giữ hết, `POST /auth/forgot-password` và `/auth/resend-verification` phải trả `202` trong vòng 1 giây, sau khi trả connection và chờ task nền thì email đã được gửi; email sai định dạng vẫn `422` và không có task nền nào (D3); kiểm tra: các test chạy và FAIL
-- [ ] 2.2 Cài đặt: handler lấy `now` rồi giao phần tra user, phát token và gửi email cho task nền qua `background_tasks`, lỗi trong task chỉ ghi log (D3); sửa test cũ đếm token ngay sau response để chờ task nền trước (`finish_background_tasks`); kiểm tra: test của 2.1 xanh, mọi test của `forgot_password.rs` và `resend_verification.rs` xanh
+- [x] 2.1 Test đỏ USER-AUTH-S55–S57: pool ít connection bị test giữ hết, `POST /auth/forgot-password` và `/auth/resend-verification` phải trả `202` trong vòng 1 giây, sau khi trả connection và chờ task nền thì email đã được gửi; email sai định dạng vẫn `422` và không có task nền nào (D3); kiểm tra: các test chạy và FAIL
+- [x] 2.2 Cài đặt: handler lấy `now` rồi giao phần tra user, phát token và gửi email cho task nền qua `background_tasks`, lỗi trong task chỉ ghi log (D3); sửa test cũ đếm token ngay sau response để chờ task nền trước (`finish_background_tasks`); kiểm tra: test của 2.1 xanh, mọi test của `forgot_password.rs` và `resend_verification.rs` xanh
 
 ## 3. Kiểm tra link đặt lại trước khi băm (`user-auth` R17, `apps/backend`)
 
