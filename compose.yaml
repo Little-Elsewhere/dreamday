@@ -2,6 +2,7 @@ name: dreamday
 
 include:
   - apps/backend/docker/dev/compose.yaml
+  - apps/frontend/docker/dev/compose.yaml
 
 services:
   backend-rustfs:
@@ -20,26 +21,6 @@ services:
     volumes:
       - backend_rustfs_data:/data
 
-  frontend:
-    image: dreamday-frontend:local
-    build:
-      context: ./apps/frontend
-      dockerfile: docker/dev/Dockerfile
-    env_file:
-      - ./env/frontend/.env
-    ports:
-      - "4000:4000"
-    volumes:
-      - type: bind
-        source: ./apps/frontend
-        target: /app
-      - type: volume
-        source: frontend_node_modules
-        target: /app/node_modules
-      - type: volume
-        source: frontend_next
-        target: /app/.next
-
   nginx:
     image: nginx:alpine
     restart: unless-stopped
@@ -54,6 +35,4 @@ services:
       - ./nginx/proxy-headers.conf:/etc/nginx/proxy-headers.conf:ro
 
 volumes:
-  frontend_node_modules:
-  frontend_next:
   backend_rustfs_data:
