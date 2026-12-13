@@ -5,22 +5,6 @@ include:
   - apps/frontend/docker/dev/compose.yaml
 
 services:
-  backend-rustfs:
-    image: rustfs/rustfs:1.0.4
-    environment:
-      RUSTFS_ACCESS_KEY: rustfsadmin
-      RUSTFS_SECRET_KEY: rustfsadmin
-      RUSTFS_ADDRESS: 0.0.0.0:9000
-      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
-      RUSTFS_CONSOLE_ENABLE: "true"
-      RUSTFS_VOLUMES: /data/rustfs0
-      RUSTFS_UNSAFE_BYPASS_DISK_CHECK: "true"
-    ports:
-      - "127.0.0.1:9000:9000"
-      - "127.0.0.1:9001:9001"
-    volumes:
-      - backend_rustfs_data:/data
-
   nginx:
     image: nginx:alpine
     restart: unless-stopped
@@ -34,5 +18,3 @@ services:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
       - ./nginx/proxy-headers.conf:/etc/nginx/proxy-headers.conf:ro
 
-volumes:
-  backend_rustfs_data:
