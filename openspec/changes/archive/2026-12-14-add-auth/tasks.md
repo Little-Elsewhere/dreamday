@@ -84,7 +84,7 @@ Thứ tự: làm các task refactor cấu trúc 4.20–4.30 trước 4.4, để 
 
 ## 8. Kiểm tra tích hợp
 
-- [ ] 8.1 Chạy toàn bộ test backend, Vitest và Playwright trên stack Compose đầy đủ; kiểm tra: tất cả xanh và mọi scenario USER-AUTH-S1–S49, USER-PROFILE-S1–S15 đều có ít nhất một test mang ID của nó (`grep` theo ID)
+- [x] 8.1 Chạy toàn bộ test backend, Vitest và Playwright trên stack Compose đầy đủ; kiểm tra: tất cả xanh và mọi scenario USER-AUTH-S1–S49, USER-PROFILE-S1–S15 đều có ít nhất một test mang ID của nó (`grep` theo ID)
 
 ## Workflow follow-up
 
